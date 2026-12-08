@@ -56,6 +56,8 @@ export const BLOCKED_PUBLISHERS = [
   'Laodong.vn',
   'VOI.ID',
   '매일경제',
+  // --- その他 ---
+  'Valorant News Japan', // ゲーム情報
 ];
 
 export const DEFAULT_SOURCES = [

@@ -259,3 +259,25 @@ test('抽選販売の告知は商品PRとして落とす', () => {
   );
   assert.equal(isConsumerPromo('楽天グループ、物流拠点の新設を発表'), false);
 });
+
+test('年末商戦の買い物記事を落とし、商戦の業界ニュースは残す', () => {
+  const promo = (t) => isConsumerPromo(t);
+
+  // 落としたい買い物記事
+  assert.equal(promo('買い忘れはない？ ブラックフライデー最終日に「日清焼そばU.F.O. 大盛」12食を確保！'), true);
+  assert.equal(promo('【ブラックフライデー】主食まとめ買い、お米にパスタにそうめんを買っておく'), true);
+  assert.equal(promo('電源タップ入れ替え、静音NAS 編集部：臼田【ブラックフライデーほしいもの】'), true);
+  assert.equal(promo('コクヨの福袋「ステーショナリー福箱2027」、楽天市場店で100セット追加抽選'), true);
+  // 「少額投資」で業界ニュース扱いされてしまっていたもの
+  assert.equal(promo('高級贅沢調味料たちがブラックフライデーでお買い得だぞ！ 少額投資で楽しむグルメ生活'), true);
+
+  // 残したい業界ニュース
+  assert.equal(
+    promo('米サイバーマンデー、オンライン支出が過去最高の156億ドルに AI経由トラフィックは前年比91%増 アドビ調査'),
+    false,
+  );
+  assert.equal(promo('ダークパターン対策協会、年末商戦期に向けた「隠れダークパターン」注意喚起'), false);
+  assert.equal(promo('福山通運の年末年始の配送対応について【2026年～2027年】'), false);
+  assert.equal(promo('カウシェ、「まとめてお得便」提供開始 顧客・出店事業者・物流事業者にメリット'), false);
+  assert.equal(promo('AIスタートアップが30億円を資金調達'), false);
+});
