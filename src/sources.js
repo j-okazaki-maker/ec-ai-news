@@ -58,6 +58,13 @@ export const BLOCKED_PUBLISHERS = [
   '매일경제',
   // --- その他 ---
   'Valorant News Japan', // ゲーム情報
+  'オモコロ', // バラエティ記事
+  '日刊スポーツ', // スポーツ・芸能
+  'えん食べ', // グルメの買い物まとめ
+  'hotosena', // SNSのバズ投稿まとめ
+  'TBSラジオ', // ラジオ番組の告知
+  'UNIVERSAL MUSIC', // CD・レコードの商品ページ
+  'ウォーカープラス', // 漫画・おでかけ情報
 ];
 
 export const DEFAULT_SOURCES = [

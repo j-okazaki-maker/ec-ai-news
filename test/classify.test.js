@@ -281,3 +281,24 @@ test('年末商戦の買い物記事を落とし、商戦の業界ニュース�
   assert.equal(promo('カウシェ、「まとめてお得便」提供開始 顧客・出店事業者・物流事業者にメリット'), false);
   assert.equal(promo('AIスタートアップが30億円を資金調達'), false);
 });
+
+test('ページ送りの画像ページ（【画像】…1/5 など）を記事として扱わない', () => {
+  assert.equal(isNonArticle('【画像】置き配の盗難対策に「ステルスダンボール」登場 1/5'), true);
+  assert.equal(isNonArticle('【漫画】「新居の置き配」「段ボールの縛り」ほか収録／著：ゆきたこーすけ'), true);
+  assert.equal(isNonArticle('【写真】倉庫内を自律走行するロボット'), true);
+  assert.equal(isNonArticle('宅配ミステリーの真相とは？（画像ページ1 / 11）'), true);
+
+  // 本文に数字が入るだけの記事は落とさない
+  assert.equal(isNonArticle('【独自】楽天、物流拠点を2027年に3拠点増設'), false);
+  assert.equal(isNonArticle('Amazon、Vポイントサービスの提供を開始'), false);
+  assert.equal(isNonArticle('アドビ調査、オンライン支出は前年比91%増'), false);
+});
+
+test('「○選」の買い物まとめ記事を商品PRとして落とす', () => {
+  assert.equal(isConsumerPromo('【楽天市場】みかん7選！年末に届く日・1kgあたりの価格で比較'), true);
+  assert.equal(isConsumerPromo('aimerfeelの“大人かわいい”ルームウェア3選 暖かさと心地よい肌触りを'), true);
+
+  // 業界向けのまとめ記事は残す（事業・導入などの語で助ける）
+  assert.equal(isConsumerPromo('EC事業者が2027年に押さえるべき施策5選'), false);
+  assert.equal(isConsumerPromo('生成AIの導入事例3選、製造業での効果は'), false);
+});
